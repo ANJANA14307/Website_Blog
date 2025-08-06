@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechInsights Blog - Modern Web Development</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --primary-hover: #1d4ed8;
+            --text-primary: #1f2937;
+            --text-secondary: #6b7280;
+            --text-light: #9ca3af;
+            --background: #ffffff;
+            --surface: #f8fafc;
+            --border: #e5e7eb;
+            --accent: #10b981;
+            --accent-light: #d1fae5;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            --border-radius: 12px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background-color: var(--background);
+            font-size: 16px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: var(--background);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 0;
+        }
+
+        .logo {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .logo:hover {
+            color: var(--primary-hover);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--primary-color);
+            background-color: var(--surface);
+        }
+
+        /* Main Content */
+        main {
+            padding: 3rem 0;
+            min-height: calc(100vh - 200px);
+        }
+
+        .blog-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .blog-title {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .blog-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Blog Posts */
+        .blog-post {
+            background: var(--background);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+            overflow: hidden;
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .blog-post.hidden {
+            display: none;
+        }
+
+        .blog-post.is-active {
+            display: block;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .post-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .blog-post:hover .post-image {
+            transform: scale(1.02);
+        }
+
+        .post-content {
+            padding: 2rem;
+        }
+
+        .post-meta {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            font-size: 0.875rem;
+            color: var(--text-light);
+        }
+
+        .post-date {
+            background: var(--accent-light);
+            color: var(--accent);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+
+        .post-title {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+
+        .post-excerpt {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            line-height: 1.7;
+        }
+
+        .post-body {
+            color: var(--text-primary);
+            line-height: 1.8;
+            margin-bottom: 3rem;
+        }
+
+        .post-body p {
+            margin-bottom: 1.5rem;
+        }
+
+        .post-body h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin: 2rem 0 1rem 0;
+            color: var(--text-primary);
+        }
+
+        /* Comments Section */
+        .comments-section {
+            border-top: 1px solid var(--border);
+            padding-top: 2rem;
+        }
+
+        .comments-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        .comment-form {
+            background: var(--surface);
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .form-input,
+        .form-textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-input:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .submit-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1rem;
+        }
+
+        .submit-btn:hover {
+            background: var(--primary-hover);
+            transform: translateY(-1px);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .comments-list {
+            space-y: 1rem;
+        }
+
+        .comment {
+            background: var(--surface);
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--primary-color);
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .comment-author {
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .comment-text {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--text-primary);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            color: var(--text-light);
+        }
+
+        /* Error Messages */
+        .error-message {
+            color: #dc2626;
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+            display: none;
+        }
+
+        .form-group.error .form-input,
+        .form-group.error .form-textarea {
+            border-color: #dc2626;
+        }
+
+        .form-group.error .error-message {
+            display: block;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 16px;
+            }
+
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem 0;
+            }
+
+            nav ul {
+                gap: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .blog-title {
+                font-size: 2rem;
+            }
+
+            .blog-subtitle {
+                font-size: 1.125rem;
+            }
+
+            .post-content {
+                padding: 1.5rem;
+            }
+
+            .post-title {
+                font-size: 1.5rem;
+            }
+
+            .post-meta {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .blog-title {
+                font-size: 1.75rem;
+            }
+
+            .post-content {
+                padding: 1rem;
+            }
+
+            .comment-form {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo">TechInsights</a>
+                <nav>
+                    <ul>
+                        <li><a href="#" class="nav-link active" data-post="post-1">AI Revolution</a></li>
+                        <li><a href="#" class="nav-link" data-post="post-2">Web Development</a></li>
+                        <li><a href="#" class="nav-link" data-post="post-3">Future Tech</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="blog-header">
+                <h1 class="blog-title">Modern Tech Insights</h1>
+                <p class="blog-subtitle">Exploring the latest trends in technology, web development, and digital innovation</p>
+            </div>
+
+            <article id="post-1" class="blog-post is-active">
+                <img src="https://placehold.co/800x300/2563eb/ffffff?text=AI+Revolution" alt="AI Revolution" class="post-image">
+                <div class="post-content">
+                    <div class="post-meta">
+                        <span class="post-date">Dec 15, 2024</span>
+                        <span>•</span>
+                        <span>5 min read</span>
+                    </div>
+                    <h2 class="post-title">The AI Revolution: Transforming Industries in 2024</h2>
+                    <p class="post-excerpt">Artificial Intelligence continues to reshape how we work, create, and solve complex problems across every industry.</p>
+                    
+                    <div class="post-body">
+                        <p>The artificial intelligence landscape has evolved dramatically in 2024, with breakthrough technologies emerging that are fundamentally changing how businesses operate and how we interact with digital systems.</p>
+                        
+                        <h3>Key AI Developments This Year</h3>
+                        <p>From advanced language models to sophisticated computer vision systems, AI has become more accessible and powerful than ever before. Companies are integrating AI into their workflows to automate routine tasks, enhance decision-making, and create entirely new products and services.</p>
+                        
+                        <p>The democratization of AI tools has enabled small businesses and individual creators to leverage capabilities that were once exclusive to tech giants. This shift is creating new opportunities and challenges across industries.</p>
+                        
+                        <h3>Looking Ahead</h3>
+                        <p>As we move forward, the focus is shifting from raw capability to responsible implementation, ensuring AI systems are ethical, transparent, and beneficial for society as a whole.</p>
+                    </div>
+
+                    <div class="comments-section">
+                        <h3 class="comments-title">Comments</h3>
+                        <form class="comment-form" data-post-id="post-1">
+                            <div class="form-group">
+                                <label for="name-1" class="form-label">Your Name</label>
+                                <input type="text" id="name-1" name="name" class="form-input" required>
+                                <div class="error-message">Please enter your name</div>
+                            </div>
+                            <div class="form-group">
+                                <label for="comment-1" class="form-label">Your Comment</label>
+                                <textarea id="comment-1" name="comment" class="form-textarea" placeholder="Share your thoughts..." required></textarea>
+                                <div class="error-message">Please enter a comment</div>
+                            </div>
+                            <button type="submit" class="submit-btn">Post Comment</button>
+                        </form>
+                        <div class="comments-list" id="comments-post-1"></div>
+                    </div>
+                </div>
+            </article>
+
+            <article id="post-2" class="blog-post hidden">
+                <img src="https://placehold.co/800x300/10b981/ffffff?text=Web+Development" alt="Web Development" class="post-image">
+                <div class="post-content">
+                    <div class="post-meta">
+                        <span class="post-date">Dec 12, 2024</span>
+                        <span>•</span>
+                        <span>7 min read</span>
+                    </div>
+                    <h2 class="post-title">Modern Web Development: Best Practices for 2024</h2>
+                    <p class="post-excerpt">Discover the latest trends, tools, and techniques that are shaping the future of web development.</p>
+                    
+                    <div class="post-body">
+                        <p>Web development continues to evolve at a rapid pace, with new frameworks, tools, and methodologies emerging regularly. Staying current with best practices is essential for creating fast, accessible, and maintainable web applications.</p>
+                        
+                        <h3>Performance-First Development</h3>
+                        <p>Modern web development prioritizes performance from the ground up. This includes optimizing for Core Web Vitals, implementing efficient loading strategies, and ensuring smooth user interactions across all devices.</p>
+                        
+                        <p>Developers are increasingly adopting tools like Vite for faster build times, implementing code splitting strategies, and leveraging modern CSS features for better performance and maintainability.</p>
+                        
+                        <h3>Accessibility and Inclusive Design</h3>
+                        <p>Creating web experiences that work for everyone is no longer optional. Modern development practices emphasize semantic HTML, proper ARIA implementation, and comprehensive testing across different assistive technologies.</p>
+                        
+                        <p>The focus on accessibility not only improves user experience for people with disabilities but also enhances SEO and overall code quality.</p>
+                    </div>
+
+                    <div class="comments-section">
+                        <h3 class="comments-title">Comments</h3>
+                        <form class="comment-form" data-post-id="post-2">
+                            <div class="form-group">
+                                <label for="name-2" class="form-label">Your Name</label>
+                                <input type="text" id="name-2" name="name" class="form-input" required>
+                                <div class="error-message">Please enter your name</div>
+                            </div>
+                            <div class="form-group">
+                                <label for="comment-2" class="form-label">Your Comment</label>
+                                <textarea id="comment-2" name="comment" class="form-textarea" placeholder="Share your thoughts..." required></textarea>
+                                <div class="error-message">Please enter a comment</div>
+                            </div>
+                            <button type="submit" class="submit-btn">Post Comment</button>
+                        </form>
+                        <div class="comments-list" id="comments-post-2"></div>
+                    </div>
+                </div>
+            </article>
+
+            <article id="post-3" class="blog-post hidden">
+                <img src="https://placehold.co/800x300/8b5cf6/ffffff?text=Future+Technology" alt="Future Technology" class="post-image">
+                <div class="post-content">
+                    <div class="post-meta">
+                        <span class="post-date">Dec 10, 2024</span>
+                        <span>•</span>
+                        <span>6 min read</span>
+                    </div>
+                    <h2 class="post-title">Emerging Technologies: What's Next for Digital Innovation</h2>
+                    <p class="post-excerpt">Exploring the cutting-edge technologies that will define the next decade of digital transformation.</p>
+                    
+                    <div class="post-body">
+                        <p>As we look toward the future, several emerging technologies are poised to revolutionize how we interact with digital systems and solve complex global challenges.</p>
+                        
+                        <h3>Quantum Computing Breakthroughs</h3>
+                        <p>Quantum computing is moving from theoretical possibility to practical reality. Recent advances in quantum error correction and increased qubit stability are bringing us closer to quantum advantage in real-world applications.</p>
+                        
+                        <p>Industries from pharmaceuticals to finance are preparing for the quantum revolution, which promises to solve optimization problems that are currently intractable with classical computers.</p>
+                        
+                        <h3>Extended Reality (XR) Integration</h3>
+                        <p>The convergence of virtual reality, augmented reality, and mixed reality technologies is creating new possibilities for remote collaboration, education, and entertainment.</p>
+                        
+                        <p>As hardware becomes more accessible and software tools more sophisticated, XR is transitioning from niche applications to mainstream adoption across various sectors.</p>
+                        
+                        <h3>Sustainable Technology Focus</h3>
+                        <p>The tech industry is increasingly prioritizing sustainability, with innovations in green computing, renewable energy integration, and circular economy principles driving development decisions.</p>
+                    </div>
+
+                    <div class="comments-section">
+                        <h3 class="comments-title">Comments</h3>
+                        <form class="comment-form" data-post-id="post-3">
+                            <div class="form-group">
+                                <label for="name-3" class="form-label">Your Name</label>
+                                <input type="text" id="name-3" name="name" class="form-input" required>
+                                <div class="error-message">Please enter your name</div>
+                            </div>
+                            <div class="form-group">
+                                <label for="comment-3" class="form-label">Your Comment</label>
+                                <textarea id="comment-3" name="comment" class="form-textarea" placeholder="Share your thoughts..." required></textarea>
+                                <div class="error-message">Please enter a comment</div>
+                            </div>
+                            <button type="submit" class="submit-btn">Post Comment</button>
+                        </form>
+                        <div class="comments-list" id="comments-post-3"></div>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; 2024 TechInsights Blog. Crafted with modern web technologies.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Navigation functionality
+            const navLinks = document.querySelectorAll('.nav-link');
+            const blogPosts = document.querySelectorAll('.blog-post');
+
+            // Handle navigation clicks using event delegation
+            document.querySelector('nav').addEventListener('click', (e) => {
+                if (e.target.classList.contains('nav-link')) {
+                    e.preventDefault();
+                    
+                    const targetPostId = e.target.dataset.post;
+                    
+                    // Update active navigation link
+                    navLinks.forEach(link => link.classList.remove('active'));
+                    e.target.classList.add('active');
+                    
+                    // Show target post and hide others
+                    blogPosts.forEach(post => {
+                        if (post.id === targetPostId) {
+                            post.classList.remove('hidden');
+                            post.classList.add('is-active');
+                        } else {
+                            post.classList.add('hidden');
+                            post.classList.remove('is-active');
+                        }
+                    });
+                }
+            });
+
+            // Comment form functionality using event delegation
+            document.addEventListener('submit', (e) => {
+                if (e.target.classList.contains('comment-form')) {
+                    e.preventDefault();
+                    
+                    const form = e.target;
+                    const postId = form.dataset.postId;
+                    const nameInput = form.querySelector('input[name="name"]');
+                    const commentInput = form.querySelector('textarea[name="comment"]');
+                    
+                    // Clear previous errors
+                    form.querySelectorAll('.form-group').forEach(group => {
+                        group.classList.remove('error');
+                    });
+                    
+                    let isValid = true;
+                    
+                    // Validate name field
+                    if (!nameInput.value.trim()) {
+                        nameInput.closest('.form-group').classList.add('error');
+                        isValid = false;
+                    }
+                    
+                    // Validate comment field
+                    if (!commentInput.value.trim()) {
+                        commentInput.closest('.form-group').classList.add('error');
+                        isValid = false;
+                    }
+                    
+                    if (isValid) {
+                        // Create new comment element
+                        const comment = document.createElement('div');
+                        comment.className = 'comment';
+                        comment.innerHTML = `
+                            <div class="comment-author">${nameInput.value.trim()}</div>
+                            <div class="comment-text">${commentInput.value.trim()}</div>
+                        `;
+                        
+                        // Add comment to the appropriate post's comment list
+                        const commentsList = document.getElementById(`comments-${postId}`);
+                        commentsList.appendChild(comment);
+                        
+                        // Reset form
+                        form.reset();
+                        
+                        // Smooth scroll to new comment
+                        setTimeout(() => {
+                            comment.scrollIntoView({ 
+                                behavior: 'smooth', 
+                                block: 'nearest' 
+                            });
+                        }, 100);
+                    }
+                }
+            });
+
+            // Clear error states on input
+            document.addEventListener('input', (e) => {
+                if (e.target.classList.contains('form-input') || e.target.classList.contains('form-textarea')) {
+                    if (e.target.value.trim()) {
+                        e.target.closest('.form-group').classList.remove('error');
+                    }
+                }
+            });
+
+            // Smooth scrolling for logo click
+            document.querySelector('.logo').addEventListener('click', (e) => {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'96aeb23170994fd4',t:'MTc1NDQ4NTAwNS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
